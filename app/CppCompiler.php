@@ -184,7 +184,7 @@ final class CppCompiler
         }
 
         throw new \RuntimeException(
-            'Nie znaleziono kompilatora C++. Zainstaluj MinGW-w64 (g++), LLVM (clang++) albo Visual Studio z obciążeniem „Programowanie aplikacji desktopowych w C++”.'
+            Lang::t('Nie znaleziono kompilatora C++. Zainstaluj MinGW-w64 (g++), LLVM (clang++) albo Visual Studio z obciążeniem „Programowanie aplikacji desktopowych w C++”.', 'No C++ compiler was found. Install MinGW-w64 (g++), LLVM (clang++) or Visual Studio with the “Desktop development with C++” workload.')
         );
     }
 

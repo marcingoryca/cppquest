@@ -62,7 +62,7 @@ final class Sandbox
 
             return [
                 'stdout' => '',
-                'stderr' => 'Nie udało się uruchomić procesu.',
+                'stderr' => Lang::t('Nie udało się uruchomić procesu.', 'Failed to start the process.'),
                 'exitCode' => -1,
                 'timedOut' => false,
                 'truncated' => false,
@@ -168,7 +168,7 @@ final class Sandbox
 
         $directory = CQ_RUNS . '/' . date('Ymd-His') . '-' . bin2hex(random_bytes(6));
         if (!@mkdir($directory, 0775, true) && !is_dir($directory)) {
-            throw new \RuntimeException('Nie można utworzyć katalogu roboczego.');
+            throw new \RuntimeException(Lang::t('Nie można utworzyć katalogu roboczego.', 'Cannot create the working directory.'));
         }
 
         return $directory;

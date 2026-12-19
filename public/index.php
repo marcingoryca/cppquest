@@ -15,6 +15,21 @@ $jsVersion = (string) @filemtime(__DIR__ . '/assets/js/app.js');
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
     <script>
         (function () {
+            var lang = 'pl';
+            try {
+                var q = new URLSearchParams(location.search).get('lang');
+                if (q === 'en' || q === 'pl') lang = q;
+                else {
+                    var savedLang = localStorage.getItem('cppquest-lang');
+                    if (savedLang === 'en' || savedLang === 'pl') lang = savedLang;
+                }
+            } catch (error) { /* ignore */ }
+            document.documentElement.lang = lang;
+            if (lang === 'en') {
+                document.title = "CppQuest — an interactive C++ academy";
+                var desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute('content', "CppQuest — an interactive C++11 academy. A real compiler, a code editor and tests from your first program to application architecture.");
+            }
             try {
                 var saved = JSON.parse(localStorage.getItem('cppquest:v1') || '{}');
                 var theme = saved && saved.profile && saved.profile.theme ? saved.profile.theme : 'dark';
@@ -34,7 +49,7 @@ $jsVersion = (string) @filemtime(__DIR__ . '/assets/js/app.js');
     <link rel="stylesheet" href="assets/vendor/codemirror/theme/material-darker.min.css">
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Przejdź do treści</a>
+    <a class="skip-link" href="#main-content"><span class="lang-pl">Przejdź do treści</span><span class="lang-en">Skip to content</span></a>
 
     <div id="app" class="app is-booting" aria-busy="true">
         <div class="boot-screen">
@@ -42,7 +57,7 @@ $jsVersion = (string) @filemtime(__DIR__ . '/assets/js/app.js');
                 <span class="logo-brace">C</span><span class="logo-slash">+</span><span class="logo-brace">+</span>
             </div>
             <p class="boot-title">CppQuest</p>
-            <p class="boot-subtitle">Kompilujemy Twoją ścieżkę nauki…</p>
+            <p class="boot-subtitle"><span class="lang-pl">Kompilujemy Twoją ścieżkę nauki…</span><span class="lang-en">Compiling your learning path…</span></p>
             <div class="boot-bar"><span></span></div>
         </div>
     </div>
@@ -54,8 +69,8 @@ $jsVersion = (string) @filemtime(__DIR__ . '/assets/js/app.js');
 
     <noscript>
         <div class="noscript-card">
-            <h1>CppQuest potrzebuje JavaScriptu</h1>
-            <p>Włącz JavaScript w przeglądarce, aby korzystać z edytora kodu, kompilatora, testów i śledzenia postępów.</p>
+            <h1><span class="lang-pl">CppQuest potrzebuje JavaScriptu</span><span class="lang-en">CppQuest requires JavaScript</span></h1>
+            <p><span class="lang-pl">Włącz JavaScript w przeglądarce, aby korzystać z edytora kodu, kompilatora, testów i śledzenia postępów.</span><span class="lang-en">Enable JavaScript in your browser to use the code editor, compiler, tests and progress tracking.</span></p>
         </div>
     </noscript>
 

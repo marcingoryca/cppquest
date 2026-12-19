@@ -1,5 +1,7 @@
 /* CppQuest — playground */
 
+import { t } from '../i18n.js';
+
 import { Store } from '../store.js';
 import { icon } from '../icons.js';
 import { runPlayground } from '../api.js';
@@ -10,7 +12,7 @@ import { copyText, debounce, escapeHtml, toast } from '../util.js';
 const EXAMPLES = [
     {
         id: 'podstawy',
-        label: 'Podstawy i STL',
+        label: t("Podstawy i STL", "Basics and STL"),
         standard: 'c++11',
         code: `#include <iostream>
 #include <string>
@@ -36,7 +38,7 @@ int main() {
     },
     {
         id: 'algorytmy',
-        label: 'Algorytmy i lambdy',
+        label: t("Algorytmy i lambdy", "Algorithms and lambdas"),
         standard: 'c++11',
         code: `#include <algorithm>
 #include <iostream>
@@ -74,7 +76,7 @@ int main() {
     },
     {
         id: 'obiekty',
-        label: 'OOP i polimorfizm',
+        label: t("OOP i polimorfizm", "OOP and polymorphism"),
         standard: 'c++11',
         code: `#include <iostream>
 #include <memory>
@@ -117,7 +119,7 @@ int main() {
     },
     {
         id: 'watki',
-        label: 'Współbieżność',
+        label: t("Współbieżność", "Concurrency"),
         standard: 'c++11',
         code: `#include <iostream>
 #include <mutex>
@@ -152,7 +154,7 @@ int main() {
     },
     {
         id: 'nowoczesny',
-        label: 'C++20: ranges i koncepty',
+        label: t("C++20: ranges i koncepty", "C++20: ranges and concepts"),
         standard: 'c++20',
         code: `#include <concepts>
 #include <iostream>
@@ -198,57 +200,57 @@ export function playgroundView() {
         <div class="page page-wide">
             <div class="playground-hero">
                 <div>
-                    <span class="eyebrow">${icon('playground')} Piaskownica</span>
-                    <h1>Playground C++</h1>
-                    <p>Pisz dowolny kod C++, skompiluj go prawdziwym kompilatorem i uruchom w izolowanym katalogu. Bez testów i ocen — tylko Ty, kompilator i eksperymenty. Kod zapisuje się lokalnie w przeglądarce.</p>
+                    <span class="eyebrow">${icon('playground')} ${t("Piaskownica", "Sandbox")}</span>
+                    <h1>${t("Playground C++", "Playground C++")}</h1>
+                    <p>${t("Pisz dowolny kod C++, skompiluj go prawdziwym kompilatorem i uruchom w izolowanym katalogu. Bez testów i ocen — tylko Ty, kompilator i eksperymenty. Kod zapisuje się lokalnie w przeglądarce.", "Write any C++ code, compile it with a real compiler and run it in an isolated directory. No tests or evaluations — just you, the compiler and experiments. The code is saved locally in the browser.")}</p>
                 </div>
                 <div class="hero-actions">
-                    <span class="pill">${icon('shield')} Limit czasu · 4 s</span>
-                    <span class="pill">${icon('code')} ${escapeHtml(window.CPPQUEST?.compiler?.name || 'Kompilator C++')}</span>
+                    <span class="pill">${icon('shield')} ${t("Limit czasu · 4 s", "Timeout · 4 s")}</span>
+                    <span class="pill">${icon('code')} ${escapeHtml(window.CPPQUEST?.compiler?.name || t("Kompilator C++", "C++ compiler"))}</span>
                 </div>
             </div>
 
             <div class="playground-bar">
                 <label class="example-select">
-                    <span class="sr-only">Wybierz przykład</span>
+                    <span class="sr-only">${t("Wybierz przykład", "Select an example")}</span>
                     <select data-example>
                         ${EXAMPLES.map((example) => `<option value="${example.id}">${escapeHtml(example.label)}</option>`).join('')}
                     </select>
                 </label>
-                <label class="example-select" title="Standard języka">
-                    <span class="sr-only">Standard C++</span>
+                <label class="example-select" title="${t("Standard języka", "Language standard")}">
+                    <span class="sr-only">${t("Standard C++", "C++ standard")}</span>
                     <select data-standard>
                         ${STANDARDS.map((standard) => `<option value="${standard.id}" ${standard.id === 'c++11' ? 'selected' : ''}>${standard.label}</option>`).join('')}
                     </select>
                 </label>
-                <button class="btn btn-primary" type="button" data-run>${icon('play')} Kompiluj i uruchom</button>
-                <button class="btn btn-soft" type="button" data-reset>${icon('rotate')} Wyczyść</button>
-                <button class="btn btn-ghost" type="button" data-copy>${icon('copy')} Kopiuj kod</button>
+                <button class="btn btn-primary" type="button" data-run>${icon('play')} ${t("Kompiluj i uruchom", "Compile and run")}</button>
+                <button class="btn btn-soft" type="button" data-reset>${icon('rotate')} ${t("Wyczyść", "Clear")}</button>
+                <button class="btn btn-ghost" type="button" data-copy>${icon('copy')} ${t("Kopiuj kod", "Copy code")}</button>
                 <span class="spacer" style="flex:1"></span>
-                <span class="tiny muted">Skrót: <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Enter</kbd></span>
+                <span class="tiny muted">${t("Skrót:", "Shortcut:")} <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Enter</kbd></span>
             </div>
 
             <details class="stdin-panel" ${savedStdin ? '' : 'open'}>
-                <summary>${icon('terminal')} Dane wejściowe (stdin) <span class="tiny muted">— opcjonalne</span></summary>
-                <textarea class="input" data-stdin rows="3" spellcheck="false" placeholder="Np. 3&#10;1 2 3">${escapeHtml(savedStdin)}</textarea>
+                <summary>${icon('terminal')} ${t("Dane wejściowe (stdin)", "Input (stdin)")} <span class="tiny muted">${t("— opcjonalne", "— optional")}</span></summary>
+                <textarea class="input" data-stdin rows="3" spellcheck="false" placeholder="${t("Np. 3&#10;1 2 3", "e.g. 3&#10;1 2 3")}">${escapeHtml(savedStdin)}</textarea>
             </details>
 
             <div class="playground-grid">
                 <div class="playground-editor" id="playground-editor"></div>
                 <div class="playground-output">
                     <div class="output-head">
-                        ${icon('terminal')} Konsola
-                        <span class="run-state" data-run-state>Gotowy</span>
+                        ${icon('terminal')} ${t("Konsola", "Console")}
+                        <span class="run-state" data-run-state>${t("Gotowy", "Ready")}</span>
                     </div>
                     <div class="output-body" id="playground-output-body">
-                        ${outputPlaceholder('Piaskownica czeka', 'Wpisz kod i uruchom go. Wynik kompilacji, output i błędy pojawią się tutaj.')}
+                        ${outputPlaceholder(t("Piaskownica czeka", "The playground is waiting"), t("Wpisz kod i uruchom go. Wynik kompilacji, output i błędy pojawią się tutaj.", "Enter the code and run it. The compilation result, output and errors will appear here."))}
                     </div>
                 </div>
             </div>
 
             <div class="playground-hints">
-                <span data-standard-hint>${icon('info')} Dostępne: biblioteka standardowa C++11, wątki, kontenery, algorytmy, strumienie.</span>
-                <span>Niedostępne celowo: <code>system()</code>, <code>popen()</code>, tworzenie procesów i gniazda sieciowe.</span>
+                <span data-standard-hint>${icon('info')} ${t("Dostępne: biblioteka standardowa C++11, wątki, kontenery, algorytmy, strumienie.", "Available: C++11 standard library, threads, containers, algorithms, streams.")}</span>
+                <span>${t("Niedostępne celowo:", "Intentionally unavailable:")} <code>system()</code>, <code>popen()</code>${t(", tworzenie procesów i gniazda sieciowe.", ", process creation and web sockets.")}</span>
             </div>
         </div>`,
         mount(root) {
@@ -263,7 +265,7 @@ export function playgroundView() {
             const updateStandardHint = () => {
                 if (!standardSelect || !standardHint) return;
                 const standard = STANDARDS.find((item) => item.id === standardSelect.value) || STANDARDS[0];
-                standardHint.innerHTML = `${icon('info')} Dostępne: biblioteka standardowa ${escapeHtml(standard.label)}, wątki, kontenery, algorytmy, strumienie.`;
+                standardHint.innerHTML = `${icon('info')} ${t("Dostępne: biblioteka standardowa", "Available: standard library")} ${escapeHtml(standard.label)}${t(", wątki, kontenery, algorytmy, strumienie.", ", threads, containers, algorithms, streams.")}`;
             };
 
             updateStandardHint();
@@ -289,14 +291,14 @@ int main() {
 `);
                 if (stdinInput) stdinInput.value = '';
                 Store.savePlayground(editor.getValue(), '');
-                output.innerHTML = outputPlaceholder('Nowy szkic', 'Zacznij pisać — kod i dane wejściowe zapiszą się automatycznie.');
-                if (state) state.textContent = 'Gotowy';
+                output.innerHTML = outputPlaceholder(t("Nowy szkic", "New sketch"), t("Zacznij pisać — kod i dane wejściowe zapiszą się automatycznie.", "Start typing — the code and input will save automatically."));
+                if (state) state.textContent = t("Gotowy", "Ready");
                 editor.focus();
             });
 
             root.querySelector('[data-copy]')?.addEventListener('click', async () => {
                 const ok = await copyText(editor.getValue());
-                toast(ok ? 'Skopiowano kod' : 'Nie udało się skopiować', '', ok ? 'success' : 'error', 2200);
+                toast(ok ? t("Skopiowano kod", "Code copied") : t("Nie udało się skopiować", "Failed to copy"), '', ok ? 'success' : 'error', 2200);
             });
 
             root.querySelector('[data-example]')?.addEventListener('change', (event) => {
@@ -308,25 +310,25 @@ int main() {
                 updateStandardHint();
                 editor.focus();
                 Store.savePlayground(example.code, example.stdin || '');
-                toast('Wczytano przykład', example.label, 'info', 2200);
+                toast(t("Wczytano przykład", "Example loaded"), example.label, 'info', 2200);
             });
 
             async function run() {
                 if (running) return;
                 const code = editor.getValue();
                 if (!code.trim()) {
-                    toast('Edytor jest pusty', 'Wpisz kod, zanim uruchomisz playground.', 'warning');
+                    toast(t("Edytor jest pusty", "Editor is empty"), t("Wpisz kod, zanim uruchomisz playground.", "Enter the code before running the playground."), 'warning');
                     return;
                 }
 
                 running = true;
-                output.innerHTML = '<div class="run-loading"><span class="loader"></span><span>Kompiluję i uruchamiam…</span></div>';
-                if (state) state.textContent = 'Kompilacja…';
+                output.innerHTML = `<div class="run-loading"><span class="loader"></span><span>${t("Kompiluję i uruchamiam…", "Compiling and running…")}</span></div>`;
+                if (state) state.textContent = t("Kompilacja…", "Compilation…");
                 const runButtons = root.querySelectorAll('[data-run]');
                 runButtons.forEach((button) => {
                     button.disabled = true;
                     button.dataset.label = button.innerHTML;
-                    button.innerHTML = '<span class="spinner"></span> Kompiluję…';
+                    button.innerHTML = `<span class="spinner"></span> ${t("Kompiluję…", "Compiling…")}`;
                 });
 
                 const stdin = stdinInput ? stdinInput.value : '';
@@ -337,27 +339,27 @@ int main() {
                     output.innerHTML = renderPlaygroundResult(data.result);
                     if (state) {
                         state.textContent = data.result.compiled === false
-                            ? 'Błąd kompilacji'
+                            ? t("Błąd kompilacji", "Compilation error")
                             : data.result.timedOut
                                 ? 'Timeout'
-                                : data.result.exitCode === 0 ? 'OK' : 'Błąd';
+                                : data.result.exitCode === 0 ? 'OK' : t("Błąd", "Error");
                     }
                     const achievements = Store.recordPlaygroundRun();
                     document.dispatchEvent(new CustomEvent('pq:progress'));
                     achievements.forEach((achievement) => {
-                        setTimeout(() => toast('Nowe osiągnięcie!', achievement.title, 'success', 5000), 250);
+                        setTimeout(() => toast(t("Nowe osiągnięcie!", "New achievement!"), achievement.title, 'success', 5000), 250);
                     });
                 } catch (error) {
                     output.innerHTML = `
                         <div class="result-summary fail">
                             <span class="result-orb">${icon('xCircle')}</span>
                             <div class="result-copy">
-                                <div class="result-title">Nie udało się uruchomić kodu</div>
+                                <div class="result-title">${t("Nie udało się uruchomić kodu", "The code failed to run")}</div>
                                 <div class="result-sub">${escapeHtml(error.message)}</div>
                             </div>
                         </div>`;
-                    if (state) state.textContent = 'Błąd';
-                    toast('Błąd playgrounda', error.message, 'error');
+                    if (state) state.textContent = t("Błąd", "Error");
+                    toast(t("Błąd playgrounda", "Playground error"), error.message, 'error');
                 } finally {
                     running = false;
                     runButtons.forEach((button) => {
