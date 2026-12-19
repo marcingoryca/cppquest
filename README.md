@@ -2,7 +2,7 @@ Full AI GENERATED Platform!
 
 Use with caution and at own risk
 
-Now in Polish only
+Polish/English versions.
 
 
 # CppQuest
