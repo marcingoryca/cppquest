@@ -1,7 +1,5 @@
 /* CppQuest — API client */
 
-import { getLang } from './i18n.js';
-
 import { getLang, t } from './i18n.js';
 
 const API = 'api.php';

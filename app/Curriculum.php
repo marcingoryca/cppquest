@@ -107,7 +107,7 @@ final class Curriculum
             foreach (self::modules($lang) as $module) {
                 foreach ($module['lessons'] as $lesson) {
                     if (isset($lesson['exercise'])) {
-                        self::$exercises[$lesson['exercise']['id']] = [
+                        self::$exercises[$lang][$lesson['exercise']['id']] = [
                             'lesson' => $lesson,
                             'module' => $module,
                         ];
@@ -174,7 +174,7 @@ final class Curriculum
                         'prompt' => $exercise['prompt'] ?? '',
                         'instructions' => $exercise['instructions'] ?? '',
                         'filename' => $exercise['filename'] ?? 'main.cpp',
-                        'starterCode' => $exercise['starterCode'] ?? "// Twój kod\n",
+                        'starterCode' => $exercise['starterCode'] ?? (Lang::isEn() ? "// Your code\n" : "// Twój kod\n"),
                         'standard' => $lesson['standard'],
                         'inputExample' => $exercise['inputExample'] ?? '',
                         'hints' => $exercise['hints'] ?? [],

@@ -228,7 +228,7 @@ export function lessonView(lessonId) {
         root.querySelectorAll('[data-reset]').forEach((button) => {
             button.addEventListener('click', () => {
                 if (!editor) return;
-                editor.setValue(exercise.starterCode || '// Twój kod\n');
+                editor.setValue(exercise.starterCode || t('// Twój kod\n', '// Your code\n'));
                 Store.saveCode(lesson.id, editor.getValue());
                 output.innerHTML = outputPlaceholder(t("Kod zresetowany", "Code reset"), t("Edytor wrócił do kodu startowego. Uruchom kompilację, gdy będziesz gotowy.", "The editor returned to the starting code. Run the build when you're ready."));
                 if (runState) runState.textContent = t("Gotowy", "Ready");

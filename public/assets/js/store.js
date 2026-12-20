@@ -185,7 +185,7 @@ export const Store = {
     codeFor(lesson) {
         const entry = this.lessonState(lesson.id);
         if (entry && typeof entry.code === 'string') return entry.code;
-        return lesson.exercise?.starterCode || '// Twój kod\n';
+        return lesson.exercise?.starterCode || t('// Twój kod\n', '// Your code\n');
     },
 
     saveCode(id, code) {
